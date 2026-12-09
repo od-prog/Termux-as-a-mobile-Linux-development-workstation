@@ -79,3 +79,31 @@ Official resources:
 Issues define scope and acceptance criteria. Implementation should be submitted through focused pull requests. A feature is complete only when its documented verification steps pass and limitations are recorded.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the proposed workflow.
+
+## Upstream code strategy
+
+This project builds on existing Termux open-source software; it does not reimplement the terminal emulator, Android application, package manager, or Linux userland.
+
+### Upstream repositories
+
+- **Primary application source:** [termux/termux-app](https://github.com/termux/termux-app). This contains the Android app, terminal emulation, shared libraries, and app/plugin integration. The workstation's application fork should be based on this repository.
+- **Package build infrastructure:** [termux/termux-packages](https://github.com/termux/termux-packages). This contains package build scripts and patches. Reuse it as an upstream dependency; maintain a fork only if workstation-specific package changes are necessary.
+- **Optional desktop integration:** [termux/termux-x11](https://github.com/termux/termux-x11).
+- **Optional Android API integration:** [termux/termux-api](https://github.com/termux/termux-api).
+
+### Repository responsibilities
+
+This repository is the **workstation integration and distribution project**: setup automation, configuration, curated package profiles, compatibility testing, documentation, and release evidence. The Termux application source remains in a separate fork so upstream history and synchronization are preserved.
+
+Do not copy the entire Termux source tree into this repository or replace upstream licensing/notices. Preserve upstream copyright, license files, attribution, and commit history. Track the exact upstream repository, branch, tag, and commit used by each workstation release.
+
+### Forking and synchronization
+
+1. Fork `termux/termux-app` into the `od-prog` account as a separate repository.
+2. Keep the upstream Termux repository as the `upstream` remote and the personal fork as `origin`.
+3. Build and validate an unmodified upstream baseline before applying workstation-specific changes.
+4. Keep changes in focused commits/branches and regularly compare against upstream.
+5. Fork `termux/termux-packages` only when a concrete package patch or custom package requires it.
+6. Do not change the Android application package ID, signing identity, bootstrap prefix, or plugin integration casually; Termux documents these as coordinated fork/build concerns.
+
+The first fork integration issue is tracked in [issue #19](https://github.com/od-prog/Termux-as-a-mobile-Linux-development-workstation/issues/19).
