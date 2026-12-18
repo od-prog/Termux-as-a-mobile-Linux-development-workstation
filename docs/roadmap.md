@@ -1,5 +1,7 @@
 # Roadmap and delivery plan
 
+> **Integrated project crosswalk:** The authoritative seven-gate and cross-repository mapping, installer M1–M5 crosswalk, live blockers, and AI/ESP32 assignments are maintained in [delivery-crosswalk.md](delivery-crosswalk.md). The M0–M5 headings below are the legacy workstation roadmap taxonomy; they are not the installer M1–M5 milestones.
+
 This roadmap is the planning baseline. GitHub Issues are the executable work items; dependencies are explicit in each issue. The six phase headings below are logical milestones. If repository milestone creation is unavailable, use these phase labels in issue titles and this document until milestones can be added.
 
 ## M0 — Architecture and governance
