@@ -16,7 +16,7 @@ No minimum RAM or free-storage number is claimed yet. Record both values for eac
 
 | Device | Android | ABI | Termux source / app | Evidence scope | Workstation status |
 |---|---|---|---|---|---|
-| TECNO KM5 | Android 15 | ARM64 / `arm64-v8a` | Custom fork `com.termux.dev` | The custom app is installed. Custom-prefix APT installation and upgrade evidence is tracked in [termux-app run 50687602634](https://github.com/od-prog/termux-app/actions/runs/50687602634). This does not cover the workstation's complete toolchain, workspace, backup, or optional service profiles. | Candidate validation device; full workstation support not established. |
+| TECNO KM5 | Android 15 | ARM64 / `arm64-v8a` | Custom fork `com.termux.dev` | Successful clean-device run [50687602634](https://github.com/od-prog/termux-app/actions/runs/50687602634) recorded the TECNO KM5 identity and passed custom-prefix package installation plus a genuine Git downgrade/upgrade. Device report artifact 17391148704 has SHA-256 `ea38084dcd0efb8c654a63f603908b8931b1190b9e57cc6c0141bb113e163ea8`. This is app/package evidence only; the workstation's complete toolchain, workspace, backup, and optional service profiles remain untested. | Candidate validation device; full workstation support not established. |
 
 Do not record a device as supported based only on APK installation, a CI build, or a package-repository test.
 
@@ -35,7 +35,7 @@ Record these fields in the issue, test report, or release evidence:
   ```
 - Total RAM and available private-storage space at test start.
 - Whether the device is rooted; rootless is the baseline.
-- Termux distribution source, application ID, app version, and build variant. Record the add-on source separately if add-ons are tested.
+- Termux distribution source, application ID, app version, and build variant. Any tested Termux add-ons must use the same distribution source/signing identity as the app; record that source when add-ons are tested.
 - Package repository configuration and the date of the test.
 - Power state and relevant vendor battery/background restrictions.
 - Exact commands, exit codes, package versions, expected and observed results, and links to retained logs/artifacts.
