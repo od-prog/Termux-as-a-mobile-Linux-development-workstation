@@ -1,6 +1,6 @@
 # Cross-repository delivery crosswalk
 
-**Snapshot date:** 2026-12-18  
+**Snapshot date:** 2026-12-21  
 **Purpose:** One evidence-based map of the workstation, custom Termux application, installer, local AI, and ESP32 work. This document reconciles existing work; it does not replace issue history or create a new delivery phase.
 
 ## 1. Authority and status rules
@@ -13,6 +13,14 @@
 6. Optional AI, remote, desktop, Debian/PRoot, and hardware integrations must not become prerequisites for the minimal local workstation.
 7. Preserve repository boundaries, upstream history, pinned revisions, package provenance, and the existing F-Droid Termux installation.
 
+## 2. How the repositories work together
+
+- The workstation repository owns product requirements, G1–G7 issue acceptance, setup/workspace profiles, device support claims, and workstation-level release notes.
+- The [custom app repository](https://github.com/od-prog/termux-app) owns the `com.termux.dev` application, bootstrap, custom-prefix packages, APT publication/signing, and app-level CI. It does not own the complete workstation acceptance claim.
+- Workstation issues remain the product source of truth. Keep implementation details in the existing linked `termux-app` issues; cross-link those issues and PRs instead of copying their checklists into new issues.
+- Each release handoff records the exact app commit, package-source revision, APK artifact/hash, APT publication run, device test run/artifact, and release-gate run. A branch merge alone does not transfer test evidence or prove the workstation profile.
+- The app repository's APT guide links back to this crosswalk; this crosswalk links to app workflows and acceptance issues so status can be checked from either repository.
+
 Status vocabulary:
 - **Proven:** the stated behavior has a linked, reproducible result.
 - **Partial:** some acceptance evidence exists, but at least one required criterion remains.
@@ -24,8 +32,8 @@ Status vocabulary:
 
 | Repository / dependency | Owns | Does not own |
 |---|---|---|
-| `od-prog/Termux-as-a-mobile-Linux-development-workstation` | Product integration, installer orchestration, profiles, workspace, services, mobile UX, AI/hardware integrations, compatibility tests, docs, and release evidence | A second copy of the Termux application or upstream package framework |
-| `od-prog/termux-app` | Custom `com.termux.dev` APK, app identity, custom prefix/bootstrap, custom-prefix package artifacts, APT repository, signing, APK integration, and app-level CI | Workstation product profiles and the whole workstation roadmap |
+| [`od-prog/Termux-as-a-mobile-Linux-development-workstation`](https://github.com/od-prog/Termux-as-a-mobile-Linux-development-workstation) | Product integration, installer orchestration, profiles, workspace, services, mobile UX, AI/hardware integrations, compatibility tests, docs, and release evidence | A second copy of the Termux application or upstream package framework |
+| [`od-prog/termux-app`](https://github.com/od-prog/termux-app) | Custom `com.termux.dev` APK, app identity, custom prefix/bootstrap, custom-prefix package artifacts, APT repository, signing, APK integration, and app-level CI | Workstation product profiles and the whole workstation roadmap |
 | `termux/termux-packages` | Upstream package build framework and source dependency, pinned per build evidence | Workstation-specific product governance |
 | Ollama / OpenCode / llama.cpp / ESP32 toolchains | External integrations selected and validated by the workstation | New forks or mandatory base dependencies unless evidence requires them |
 
@@ -60,9 +68,9 @@ These are installer milestones, not the legacy workstation M1–M5 headings.
 |---|---|---|---|
 | **M1 — Installer audit** | Written contract for inputs, validation, failure cases, safe defaults and no hidden Git-only assumptions | G2, G7 | **Proven per prior installer audit.** Preserve the audit contract and test cases. |
 | **M2 — Generic package support** | Accept and validate package bundles beyond a single hard-coded Git package | G2 | **Partial.** Git package closure and on-device Git install were proven; generic bundle behavior still needs complete acceptance evidence. |
-| **M3 — Second-package/Coreutils proof** | Prove a second package and its dependencies, maintainer scripts, runtime, and prefix isolation | G2 | **Partial.** Coreutils proof run 49655161274 passed in an isolated ARM64 Termux-compatible environment; `termux-app` issue #23 remains open for the standalone inspection report and dedicated regression tests. |
+| **M3 — Second-package/Coreutils proof** | Prove a second package and its dependencies, maintainer scripts, runtime, and prefix isolation | G2 | **Proven for the recorded package scope.** Coreutils proof passed in run 49655161274; app issue #23 is closed with its evidence. This does not claim every package or installer recovery path is validated. |
 | **M4 — Recovery** | Interrupted install/update, rollback, repair and restore behavior | G2, G7 | **Pending.** Do not infer recovery completion from successful installation. |
-| **M5 — CI and release automation** | Repeatable installer validation, artifact provenance, acceptance workflow and release gating | G7 | **Partial.** Signed APT publication/provenance and release-gate implementation exist; clean-device acceptance and workstation-ready release evidence remain incomplete. |
+| **M5 — CI and release automation** | Repeatable installer validation, artifact provenance, acceptance workflow and release gating | G7 | **App-level acceptance proven.** Signed publication, release gate, and clean-device install/upgrade runs passed (see the dated evidence register below). Workstation-wide backup/restore and full profile validation remain separate G7 work. |
 
 ## 5. Legacy workstation roadmap M0–M5 crosswalk
 
@@ -97,58 +105,35 @@ The existing `docs/roadmap.md` contains a separate six-part taxonomy. Keep it fo
 
 | Issue / PR | Gate | Role / status |
 |---|---|---|
-| Issue #13 | G2 | Umbrella custom-prefix APT release blocker; keep open until all linked acceptance evidence passes |
+| Issues #13, #15–#20 | G2/G7 | Closed after the linked package, signing, APK integration, clean-device, and release-gate evidence passed; use each issue's evidence comments as the detailed acceptance record |
 | Issue #14 | G2 | Upstream package-prefix audit; closed |
-| Issue #15 | G2 | Custom-prefix package archives; open |
-| Issue #16 | G2 | APT repository generation; open |
-| Issue #17 | G2 | APT metadata signing/trust; open |
-| Issue #18 | G2 | Custom APK APT-source integration; open |
-| Issue #19 | G2 | Clean-device APT install/dependency/upgrade acceptance; open |
-| Issue #20 | G7 | Release gate against incompatible archives/repository drift; open and distinct from workstation #20 |
-| Issue #23 | G2 | Coreutils installation/runtime proof; open for remaining report and regression-test evidence |
-| PR #24 | G2 | Custom-prefix package archive/install proof; open |
-| PR #26 | G2/G7 | Signed APT publication, APK integration and release gate; open and stacked on PR #24's proof branch |
-| PRs #30–#33 | G2 | Merged fixes for device HOME path, bootstrap dpkg split-package filtering, and isolated proof-branch build triggers |
+| Issue #23 | G2 | Coreutils installation/runtime proof; closed after the recorded ARM64 proof |
+| PR #24 | G2 | Closed unmerged as superseded; package/archive work was carried into the validated release tree |
+| PR #26 | G2/G7 | Closed unmerged as superseded; its signed APT/release work is present on `master` through PR #35 |
+| PR #28–#29 | G2/G7 | Merged clean-device artifact and workflow corrections |
+| PR #35 | G1/G2/G7 | Merged validated release tree into `master`, preserving master-side commits |
 
-## 7. Verified blocker register — 2026-12-18
+## 7. Verified integration status and evidence — 2026-12-21
 
-### B1 — Fresh bootstrap/device acceptance (G2)
+### App and package foundation (G1/G2)
 
-**Owner:** `od-prog/termux-app`, issue #19; umbrella #13.
+**Owner:** [`od-prog/termux-app`](https://github.com/od-prog/termux-app). Its `master` includes the validated release tree at merge commit [c9d67a9](https://github.com/od-prog/termux-app/commit/c9d67a9b818f3e97c05a001c6247042436c9692d). The app repository owns the APK/bootstrap, custom-prefix package archives, signed APT repository, and app-level acceptance workflows. The workstation repository owns product-level profiles and claims about a complete development workstation.
 
-Verified sequence:
-- The exact APK artifact download and checksum verification succeeded.
-- The custom APK installed on the TECNO KM5 (Android 15, ARM64).
-- `apt-get update` succeeded against the signed custom repository.
-- Run [50139325106](https://github.com/od-prog/termux-app/actions/runs/50139325106) then failed at `apt-get check`: bootstrap dpkg status registered optional `dpkg-perl` without its `clang` dependency.
-- PR #30 corrected the Termux HOME path.
-- PR #31 merged a guarded filter for unrequested `dpkg-perl` and `dpkg-scanpackages` bootstrap subpackages.
-- PRs #32 and #33 merged support for isolated proof branches to invoke the full bootstrap/APK build.
+Recorded release evidence for app candidate `1a6c1efd25969c9397ee96253ed793f5b6ff98dd`:
 
-**Current next action:** rebuild the full bootstrap/APK from pinned inputs with the PR #31 fix; inspect dpkg status/dependency consistency; rerun the clean-device workflow using that exact APK. Then prove `apt-get check`, installation of clang/git/python/make/cmake, executable checks, package upgrade, custom-prefix path isolation, and official Termux non-interference.
+- APK build [50428110334](https://github.com/od-prog/termux-app/actions/runs/50428110334) passed.
+- ARM64 package archive/provenance build [50446867914](https://github.com/od-prog/termux-app/actions/runs/50446867914) passed.
+- Signed APT publication [50447635430](https://github.com/od-prog/termux-app/actions/runs/50447635430) passed.
+- App release gate [50651358248](https://github.com/od-prog/termux-app/actions/runs/50651358248) passed.
+- Clean-device acceptance [50687602634](https://github.com/od-prog/termux-app/actions/runs/50687602634) passed on TECNO KM5 / Android 15 / ARM64. It installed clang, git, python, make, and cmake; checked executable behavior and prefix paths; and proved a genuine Git downgrade-to-upgrade transition (`2.56.1-1~downgradeproof` → `2.56.1-1`, with APT reporting `1 upgraded`). Device report artifact 17391148704 has SHA-256 `ea38084dcd0efb8c654a63f603908b8931b1190b9e57cc6c0141bb113e163ea8`.
 
-The earlier runner-registration, artifact-download and HOME-path failures are not the current primary blocker: the later device run reached the phone and passed those steps. Do not repeat stale instructions to register a runner without new evidence that the runner is unavailable.
+The device run used the APK from run 50428110334 and the device-test script at `fix/genuine-upgrade-proof-20261221` commit `bda031b`; its reusable workflow was loaded from `termux-app` master at `905dc31`. Preserve these refs when citing or reproducing the evidence. The evidence proves the app/package acceptance scope, not every workstation capability.
 
-### B2 — Workstation-ready release gate (G7)
+### Current cross-repository handoff
 
-**Owner:** `od-prog/termux-app`, issue #20.
+The custom-app acceptance blockers #13 and #19 and release gate #20 are closed. No clean-device blocker remains in the app tracker based on current evidence. The next workstation work should use the app's validated package foundation to deliver G3 toolchain/workspace profiles, then G4/G5 capabilities, with hardware-dependent claims tested under the workstation support matrix.
 
-Package provenance run 49904620841 reported 214 passing package provenance/audit records and no unresolved dependency clauses. APT publication run 49950732314 published signed repository evidence. However, the clean-device acceptance in #19 is incomplete, and the workstation-ready release gate has not been demonstrated. Keep #20 open.
-
-### B3 — Coreutils proof documentation/tests (G2)
-
-**Owner:** `od-prog/termux-app`, issue #23.
-
-Coreutils proof run 49655161274 passed in an isolated ARM64 Termux-compatible environment and exercised custom-prefix utilities before and after official-prefix quarantine. The issue remains open for the standalone inspection report and dedicated regression tests. Do not describe the issue as fully closed.
-
-### B4 — CI dependency throttling (supporting reliability issue)
-
-The standard app CI unit-test job 50146339200 failed while resolving Maven Central dependencies with HTTP 429 responses; the Build and Gradle Wrapper jobs on the same merge commit succeeded. Track this separately from the device APT failure: it is dependency-fetch/CI reliability, not proof of a package-prefix defect.
-
-### B5 — Stacked package/APT pull requests
-
-PR #26 currently targets the `proof/custom-prefix-package-archives` branch used by PR #24, rather than `master`. Preserve this dependency and do not merge PR #26 as though it were an independent master-targeted change. Reconcile PR #24 first, then retarget or merge the APT work deliberately. The 84 inline review threads inspected on PR #26 were all resolved at this snapshot.
-
+Historical failures (including run 50139325106's bootstrap `apt-get check` failure and earlier artifact/runner failures) remain useful diagnostic history, but are superseded by the later passing run. Do not present them as current blockers.
 ## 8. AI and physical-computing implementation sequence
 
 1. Complete the G2 clean-device bootstrap/package acceptance before treating the custom package environment as a validated base.
@@ -162,9 +147,10 @@ PR #26 currently targets the `proof/custom-prefix-package-archives` branch used 
 ## 9. Governance decisions
 
 - No new delivery gate or replacement roadmap is created.
-- Workstation issue #19 remains the canonical upstream-fork issue; duplicate workstation #20 is closed as duplicate. Custom-app issue #20 remains open as the release gate.
+- Workstation issue #19 remains the canonical upstream-fork issue; duplicate workstation #20 is closed as duplicate. Custom-app issues #13/#19 and release gate #20 are separate trackers and are closed based on their own evidence.
 - Workstation #43 now depends on #36 (secure Git/SSH/GitHub workflows), not on itself.
 - Existing AI design issue #46 is retained and clarified.
 - New AI agent #47 and ESP32 #48 are assigned to existing G6.
 - Do not close parent trackers or release gates merely because child PRs merged; use the acceptance evidence specified by each issue.
 - Preserve the custom APK, package archives, signed APT repository, provenance, on-device Git proof, and all prior run artifacts.
+- Keep the two repositories linked through exact issue, commit, workflow-run, and artifact references; do not copy or silently reinterpret their acceptance criteria.
