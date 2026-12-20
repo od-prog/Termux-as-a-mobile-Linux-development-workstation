@@ -45,7 +45,7 @@ This project does **not** aim to replace a full Linux PC or promise unsupported 
 | M4 | Workstation experience | Terminal workflow and optional desktop/device integrations |
 | M5 | Validation and release | End-to-end evidence, recovery guide, and versioned release |
 
-See [docs/roadmap.md](docs/roadmap.md) for issue sequencing and phase exit criteria.
+See [docs/roadmap.md](docs/roadmap.md) for issue sequencing and phase exit criteria. See [the cross-repository delivery crosswalk](docs/delivery-crosswalk.md) for ownership, evidence, and current handoffs with the custom app repository.
 
 ## Getting started
 
