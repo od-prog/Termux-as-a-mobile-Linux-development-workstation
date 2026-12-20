@@ -13,7 +13,7 @@
 6. Optional AI, remote, desktop, Debian/PRoot, and hardware integrations must not become prerequisites for the minimal local workstation.
 7. Preserve repository boundaries, upstream history, pinned revisions, package provenance, and the existing F-Droid Termux installation.
 
-## 2. How the repositories work together
+### How the repositories work together
 
 - The workstation repository owns product requirements, G1–G7 issue acceptance, setup/workspace profiles, device support claims, and workstation-level release notes.
 - The [custom app repository](https://github.com/od-prog/termux-app) owns the `com.termux.dev` application, bootstrap, custom-prefix packages, APT publication/signing, and app-level CI. It does not own the complete workstation acceptance claim.
