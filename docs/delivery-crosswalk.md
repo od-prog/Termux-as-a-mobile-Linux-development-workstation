@@ -165,6 +165,6 @@ PR #26 currently targets the `proof/custom-prefix-package-archives` branch used 
 - Workstation issue #19 remains the canonical upstream-fork issue; duplicate workstation #20 is closed as duplicate. Custom-app issue #20 remains open as the release gate.
 - Workstation #43 now depends on #36 (secure Git/SSH/GitHub workflows), not on itself.
 - Existing AI design issue #46 is retained and clarified.
-- New AI agent #47 and ESP32 #48 are assigned to existing G6/P6.
+- New AI agent #47 and ESP32 #48 are assigned to existing G6.
 - Do not close parent trackers or release gates merely because child PRs merged; use the acceptance evidence specified by each issue.
 - Preserve the custom APK, package archives, signed APT repository, provenance, on-device Git proof, and all prior run artifacts.
