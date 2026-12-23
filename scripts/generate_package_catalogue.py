@@ -142,6 +142,57 @@ def load_records(root: Path, metadata: dict) -> list[dict]:
     return [records[name] for name in sorted(records)]
 
 
+
+def load_publication_repairs(metadata: dict, records: list[dict]) -> dict[str, dict]:
+    publication = metadata.get("publication")
+    if not isinstance(publication, dict):
+        raise CatalogueError("publication evidence is required")
+    verification = publication.get("published_pool_verification")
+    if (
+        not isinstance(verification, dict)
+        or verification.get("result") != "PASS"
+        or verification.get("package_count") != len(records)
+        or verification.get("pool_archive_count") != len(records)
+        or verification.get("index_exact_match_count") != len(records)
+        or verification.get("manifest_exact_match_count") != len(records)
+        or verification.get("size_mismatch_count") != 0
+        or verification.get("index_hash_mismatch_count") != 0
+    ):
+        raise CatalogueError("published pool/index/manifest reconciliation failed")
+    repair_doc = publication.get("runtime_dependency_repairs")
+    if (
+        not isinstance(repair_doc, dict)
+        or repair_doc.get("schema") != 1
+        or repair_doc.get("result") != "PASS"
+        or not isinstance(repair_doc.get("repaired_archives"), list)
+        or repair_doc.get("repaired_package_count") != len(repair_doc["repaired_archives"])
+    ):
+        raise CatalogueError("runtime dependency repair evidence is missing or invalid")
+    by_name = {}
+    record_by_name = {item["package"]: item for item in records}
+    for repair in repair_doc["repaired_archives"]:
+        if not isinstance(repair, dict):
+            raise CatalogueError("invalid runtime dependency repair record")
+        name = repair.get("package")
+        source = record_by_name.get(name)
+        if (
+            not isinstance(name, str)
+            or source is None
+            or name in by_name
+            or repair.get("archive") != source.get("deb")
+            or repair.get("original_sha256") != source.get("sha256")
+            or not isinstance(repair.get("repaired_sha256"), str)
+            or not SHA.fullmatch(repair["repaired_sha256"])
+            or repair["repaired_sha256"] == source["sha256"]
+            or not isinstance(repair.get("added_dependencies"), list)
+            or not repair["added_dependencies"]
+            or not all(isinstance(dep, str) and NAME.fullmatch(dep) for dep in repair["added_dependencies"])
+        ):
+            raise CatalogueError(f"runtime dependency repair does not match build provenance: {name!r}")
+        by_name[name] = repair
+    return by_name
+
+
 def build_catalogue(evidence: Path, metadata_path: Path, classification_path: Path) -> dict:
     metadata = read_json(metadata_path)
     if (
@@ -158,6 +209,7 @@ def build_catalogue(evidence: Path, metadata_path: Path, classification_path: Pa
             raise CatalogueError(f"invalid artifact ZIP digest: {key}")
     default, overrides = load_classification(classification_path)
     records = load_records(evidence, metadata)
+    repairs = load_publication_repairs(metadata, records)
     names = {item["package"] for item in records}
     unknown = sorted(set(overrides) - names)
     if unknown:
@@ -167,20 +219,30 @@ def build_catalogue(evidence: Path, metadata_path: Path, classification_path: Pa
         override = overrides.get(item["package"], {})
         status = override.get("status", default)
         proof = override.get("runtime_evidence")
-        if status == "supported" and proof.get("archive_sha256") != item["sha256"]:
-            raise CatalogueError(f"runtime proof hash does not match {item['package']} archive")
+        repair = repairs.get(item["package"])
+        published_sha256 = repair["repaired_sha256"] if repair else item["sha256"]
+        added_dependencies = repair["added_dependencies"] if repair else []
+        depends = item.get("depends", "")
+        for dependency in added_dependencies:
+            if dependency not in [part.strip().split(" ", 1)[0] for part in depends.split(",") if part.strip()]:
+                depends = f"{depends}, {dependency}" if depends else dependency
+        if status == "supported" and proof.get("archive_sha256") != published_sha256:
+            raise CatalogueError(f"runtime proof hash does not match published {item['package']} archive")
         packages.append({
             "package": item["package"],
             "version": item["version"],
             "architecture": item["architecture"],
             "status": status,
-            "depends": item.get("depends", ""),
+            "depends": depends,
             "pre_depends": item.get("pre_depends", ""),
             "source_repository": metadata["source_repository"],
             "source_ref": metadata["source_ref"],
             "workstation_maintained": False,
             "distribution_integration": "od-prog/termux-app",
-            "archive_sha256": item["sha256"],
+            "build_candidate_sha256": item["sha256"],
+            "archive_sha256": published_sha256,
+            "publication_repaired": bool(repair),
+            "publication_added_dependencies": ", ".join(added_dependencies),
         })
     counts = {status: sum(p["status"] == status for p in packages) for status in sorted(STATUSES)}
     return {"metadata": metadata, "packages": packages, "counts": counts}
@@ -203,7 +265,7 @@ def main() -> int:
     with args.csv_out.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(
             stream,
-            fieldnames=["package", "version", "architecture", "status", "depends", "pre_depends", "source_repository", "source_ref", "workstation_maintained", "distribution_integration", "archive_sha256"],
+            fieldnames=["package", "version", "architecture", "status", "depends", "pre_depends", "source_repository", "source_ref", "workstation_maintained", "distribution_integration", "build_candidate_sha256", "archive_sha256", "publication_repaired", "publication_added_dependencies"],
             lineterminator="\n",
         )
         writer.writeheader()
