@@ -7,7 +7,7 @@
 - Upstream package source: [4ab6d15787bd8e7bf697f78e73c008bad0037c55](https://github.com/termux/termux-packages/commit/4ab6d15787bd8e7bf697f78e73c008bad0037c55)
 - Custom prefix: /data/data/com.termux.dev/files/usr
 - Package records: **214**
-- Published APT index reconciliation: **not_reconciled_to_build_run_51059921234**
+- Published APT index comparison: **203/214 exact archive hashes; 11 mismatches; 0 missing package identities**
 
 | Status | Count |
 |---|---:|
@@ -18,6 +18,6 @@
 
 The complete package/version/architecture/dependency/archive-checksum list is [packages.csv](packages.csv).
 
-All current entries are experimental: the source artifact has successful build and archive-audit evidence, but exact archive-hash-linked device runtime evidence has not been established for this build snapshot.
+All 214 downloaded `.deb` files independently matched their provenance SHA-256 and byte-size records. The visible APT index has 11 same-version archive-hash mismatches against this build candidate; see `catalogue/source-evidence.json`. All entries remain experimental because the catalogue snapshot is not fully reconciled to the published index and the latest device installation run did not complete.
 
 See [package support policy](../docs/package-support-policy.md) for status definitions, evidence thresholds, ownership, lifecycle and limitations.
