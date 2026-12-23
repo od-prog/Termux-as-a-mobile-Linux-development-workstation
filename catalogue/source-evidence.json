@@ -316,7 +316,8 @@
       "signature_created_at": "2026-12-23T06:14:51Z",
       "published_artifact_id": 17633189347,
       "published_artifact_zip_sha256": "9c7a6878e436499ac00a584efe1b51606c2a003f99a09add20dbafe12b1869bd",
-      "trust_anchor_note": "The published keyring bytes are identical to the keyring committed at the recorded app source commit; verification is not based solely on a key shipped beside the signature."
+      "trust_anchor_note": "The published keyring bytes are identical to the keyring committed at the recorded app source commit; verification is not based solely on a key shipped beside the signature.",
+      "source_keyring_sha256": "2d88ea3144b0bf95c61323691a0b87ce891e8a90a1ac8249db71b3b8750fa6d7"
     }
   }
 }
