@@ -159,6 +159,29 @@ def load_publication_repairs(metadata: dict, records: list[dict]) -> dict[str, d
         or verification.get("index_hash_mismatch_count") != 0
     ):
         raise CatalogueError("published pool/index/manifest reconciliation failed")
+    signature = publication.get("signature_verification")
+    if (
+        not isinstance(signature, dict)
+        or signature.get("result") != "PASS"
+        or signature.get("method") != "gpgv"
+        or signature.get("published_keyring_matches_source_bytes") is not True
+        or signature.get("source_keyring_commit") != metadata.get("app_commit")
+        or signature.get("source_keyring_sha256") != signature.get("published_keyring_sha256")
+        or not isinstance(signature.get("source_keyring_sha256"), str)
+        or not SHA.fullmatch(signature["source_keyring_sha256"])
+        or not isinstance(signature.get("signer_fingerprint"), str)
+        or not re.fullmatch(r"[0-9A-F]{40}", signature["signer_fingerprint"])
+        or not isinstance(signature.get("inrelease_sha256"), str)
+        or not SHA.fullmatch(signature["inrelease_sha256"])
+        or not isinstance(signature.get("release_sha256"), str)
+        or not SHA.fullmatch(signature["release_sha256"])
+        or not isinstance(signature.get("release_gpg_sha256"), str)
+        or not SHA.fullmatch(signature["release_gpg_sha256"])
+        or signature.get("signed_metadata") != ["InRelease", "Release.gpg"]
+        or signature.get("published_artifact_zip_sha256")
+            != str(publication.get("github_pages_artifact_sha256", "")).removeprefix("sha256:")
+    ):
+        raise CatalogueError("APT publication signature or source trust-anchor evidence failed")
     repair_doc = publication.get("runtime_dependency_repairs")
     if (
         not isinstance(repair_doc, dict)
