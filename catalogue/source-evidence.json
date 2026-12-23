@@ -39,7 +39,6 @@
     "reconciliation_status": "214_of_214_published_pool_archives_match_Packages_index_and_manifest; 11_build_candidate_hash_differences_explained_by_runtime_dependency_repairs",
     "reconciliation_observed_at": "2026-12-23",
     "reconciled_package_count": 214,
-    "exact_hash_match_count": 203,
     "missing_package_count": 0,
     "build_candidate_vs_published_archive": {
       "package_count": 214,
@@ -122,7 +121,8 @@
       "hash_mismatches": 0,
       "exact_size_matches": 214,
       "size_mismatches": 0
-    }
+    },
+    "build_candidate_hash_matches_to_published_index": 203
   },
   "archive_payload_verification": {
     "observed_on": "2026-12-23",
