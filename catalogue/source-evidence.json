@@ -36,7 +36,7 @@
       "aarch64": 199,
       "all": 15
     },
-    "reconciliation_status": "214_of_214_published_pool_archives_match_index_and_manifest; 11_build_candidate_differences_explained_by_runtime_dependency_repairs",
+    "reconciliation_status": "214_of_214_published_pool_archives_match_Packages_index_and_manifest; 11_build_candidate_hash_differences_explained_by_runtime_dependency_repairs",
     "reconciliation_observed_at": "2026-12-23",
     "reconciled_package_count": 214,
     "exact_hash_match_count": 203,
