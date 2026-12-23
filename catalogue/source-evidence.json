@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "app_repository": "od-prog/termux-app",
+  "app_commit": "c9c2034600bd0a854c21cc9080883d2790c64d2c",
+  "app_commit_url": "https://github.com/od-prog/termux-app/commit/c9c2034600bd0a854c21cc9080883d2790c64d2c",
+  "package_build_run_id": "51059921234",
+  "package_build_run_url": "https://github.com/od-prog/termux-app/actions/runs/51059921234",
+  "package_archive_artifact": "termux-custom-prefix-debs-c9c2034600bd0a854c21cc9080883d2790c64d2c-51059921234-1",
+  "package_archive_artifact_sha256": "sha256:cde2a4313c26dcd9618c0d3f36720f693419e03956986b6cc63d889892a626fb",
+  "package_evidence_artifact": "custom-prefix-package-evidence-51059921234-1",
+  "package_evidence_artifact_sha256": "sha256:f13867fd72b02feaf115ad9fc3667f511b3928971df7754857936752f307f064",
+  "package_evidence_artifact_url": "https://github.com/od-prog/termux-app/actions/runs/51059921234/artifacts/17570578581",
+  "source_repository": "termux/termux-packages",
+  "source_ref": "4ab6d15787bd8e7bf697f78e73c008bad0037c55",
+  "source_ref_url": "https://github.com/termux/termux-packages/commit/4ab6d15787bd8e7bf697f78e73c008bad0037c55",
+  "prefix": "/data/data/com.termux.dev/files/usr",
+  "architecture": "aarch64",
+  "package_count": 214,
+  "package_set_audit_result": "PASS",
+  "package_set_audit_url": "https://github.com/od-prog/termux-app/blob/c9c2034600bd0a854c21cc9080883d2790c64d2c/scripts/ci/validate_custom_prefix_package_set.py",
+  "device_test_run_id": "51279359037",
+  "device_test_run_url": "https://github.com/od-prog/termux-app/actions/runs/51279359037",
+  "device_test_result": "cancelled_before_package_installation_completed",
+  "historical_device_test_run_id": "50687602634",
+  "historical_device_test_run_url": "https://github.com/od-prog/termux-app/actions/runs/50687602634",
+  "historical_device_test_app_commit": "1a6c1efd25969c9397ee96253ed793f5b6ff98dd",
+  "historical_device_test_note": "A prior device run passed its own checks for clang, git, python, make and cmake and exercised a Git downgrade/upgrade, but it used an earlier app/package artifact. Its report also records pyunbound disappearance during dpkg unpack. It is not exact archive-hash-linked runtime evidence for this catalogue snapshot.",
+  "published_index_snapshot": {
+    "inrelease_url": "https://raw.githubusercontent.com/od-prog/termux-app/gh-pages/apt/dists/stable/InRelease",
+    "packages_index_url": "https://raw.githubusercontent.com/od-prog/termux-app/gh-pages/apt/dists/stable/main/binary-aarch64/Packages",
+    "inrelease_date": "Tue, 22 Dec 2026 12:40:43 GMT",
+    "inrelease_declared_packages_sha256": "ae11c18c5650631e46d601f0aaaa253f46fa60b22e232b9022cde717302a8e05",
+    "inrelease_declared_packages_size_bytes": 87049,
+    "observed_index_package_count": 214,
+    "observed_architecture_counts": {
+      "aarch64": 199,
+      "all": 15
+    },
+    "reconciliation_status": "not_reconciled_to_build_run_51059921234",
+    "known_sample_mismatch": {
+      "package": "cmake",
+      "version": "4.5.1",
+      "build_candidate_archive_sha256": "18ec6707461eec1ae282c77fdd8d8723a47dccee00abdcdc6c73f6ce644bedee",
+      "published_index_archive_sha256": "e2d2ef307667ee927c2eed704aa0d4e5f0598ca1b3a3c533b107f3c0250d6e31"
+    }
+  }
+}
