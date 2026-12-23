@@ -176,6 +176,10 @@ def build_catalogue(evidence: Path, metadata_path: Path, classification_path: Pa
             "status": status,
             "depends": item.get("depends", ""),
             "pre_depends": item.get("pre_depends", ""),
+            "source_repository": metadata["source_repository"],
+            "source_ref": metadata["source_ref"],
+            "workstation_maintained": False,
+            "distribution_integration": "od-prog/termux-app",
             "archive_sha256": item["sha256"],
         })
     counts = {status: sum(p["status"] == status for p in packages) for status in sorted(STATUSES)}
@@ -199,7 +203,7 @@ def main() -> int:
     with args.csv_out.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(
             stream,
-            fieldnames=["package", "version", "architecture", "status", "depends", "pre_depends", "archive_sha256"],
+            fieldnames=["package", "version", "architecture", "status", "depends", "pre_depends", "source_repository", "source_ref", "workstation_maintained", "distribution_integration", "archive_sha256"],
             lineterminator="\n",
         )
         writer.writeheader()
