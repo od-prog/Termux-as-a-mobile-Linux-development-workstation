@@ -3,16 +3,16 @@ name: Package catalogue validation
 on:
   pull_request:
     paths:
-      - "scripts/generate_package_catalogue.py"
-      - "tests/test_package_catalogue.py"
+      - "scripts/**"
+      - "tests/**"
       - "catalogue/**"
       - "docs/package-support-policy.md"
       - ".github/workflows/package-catalogue-tests.yml"
   push:
     branches: [main]
     paths:
-      - "scripts/generate_package_catalogue.py"
-      - "tests/test_package_catalogue.py"
+      - "scripts/**"
+      - "tests/**"
       - "catalogue/**"
       - "docs/package-support-policy.md"
       - ".github/workflows/package-catalogue-tests.yml"
@@ -28,7 +28,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile generator and tests
-        run: python -m py_compile scripts/generate_package_catalogue.py tests/test_package_catalogue.py
-      - name: Run catalogue tests
-        run: python -m unittest discover -s tests -p "test_package_catalogue.py" -v
+      - name: Compile scripts and tests
+        run: python -m compileall -q scripts tests
+      - name: Run catalogue and policy tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Validate curated package profiles
+        run: python scripts/validate_package_profiles.py
