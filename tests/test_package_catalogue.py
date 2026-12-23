@@ -33,6 +33,17 @@ class PackageCatalogueTests(unittest.TestCase):
             "source_repository": "termux/termux-packages", "source_ref": "d" * 40,
             "prefix": PREFIX, "architecture": "aarch64",
             "package_count": 1, "device_test_run_id": "67890",
+            "publication": {
+                "published_pool_verification": {
+                    "result": "PASS", "package_count": 1, "pool_archive_count": 1,
+                    "index_exact_match_count": 1, "manifest_exact_match_count": 1,
+                    "size_mismatch_count": 0, "index_hash_mismatch_count": 0,
+                },
+                "runtime_dependency_repairs": {
+                    "schema": 1, "result": "PASS", "repaired_package_count": 0,
+                    "repaired_archives": [],
+                },
+            },
         }
         self.record = {
             "schema": 1, "deb": "demo_1.0_aarch64.deb", "sha256": "e" * 64,
@@ -110,6 +121,59 @@ class PackageCatalogueTests(unittest.TestCase):
         self.set_classification({"schema": 1, "default_status": "verified-ish", "overrides": {}})
         with self.assertRaisesRegex(CatalogueError, "invalid classification"):
             load_classification(self.classification_path)
+
+    def test_publication_repair_changes_published_hash_and_dependencies(self):
+        self.metadata["publication"]["runtime_dependency_repairs"] = {
+            "schema": 1, "result": "PASS", "repaired_package_count": 1,
+            "repaired_archives": [{
+                "package": "demo", "archive": self.record["deb"],
+                "original_sha256": self.record["sha256"], "repaired_sha256": "f" * 64,
+                "added_dependencies": ["zlib"],
+            }],
+        }
+        write_json(self.metadata_path, self.metadata)
+        package = build_catalogue(self.evidence, self.metadata_path, self.classification_path)["packages"][0]
+        self.assertEqual(package["build_candidate_sha256"], self.record["sha256"])
+        self.assertEqual(package["archive_sha256"], "f" * 64)
+        self.assertEqual(package["depends"], "libc, zlib")
+        self.assertTrue(package["publication_repaired"])
+
+    def test_rejects_repair_not_linked_to_build_candidate(self):
+        self.metadata["publication"]["runtime_dependency_repairs"] = {
+            "schema": 1, "result": "PASS", "repaired_package_count": 1,
+            "repaired_archives": [{
+                "package": "demo", "archive": self.record["deb"],
+                "original_sha256": "a" * 64, "repaired_sha256": "f" * 64,
+                "added_dependencies": ["zlib"],
+            }],
+        }
+        write_json(self.metadata_path, self.metadata)
+        with self.assertRaisesRegex(CatalogueError, "does not match build provenance"):
+            build_catalogue(self.evidence, self.metadata_path, self.classification_path)
+
+    def test_supported_override_matches_published_repaired_archive(self):
+        self.metadata["publication"]["runtime_dependency_repairs"] = {
+            "schema": 1, "result": "PASS", "repaired_package_count": 1,
+            "repaired_archives": [{
+                "package": "demo", "archive": self.record["deb"],
+                "original_sha256": self.record["sha256"], "repaired_sha256": "f" * 64,
+                "added_dependencies": ["zlib"],
+            }],
+        }
+        self.set_classification({
+            "schema": 1, "default_status": "experimental",
+            "overrides": {"demo": {
+                "status": "supported", "reason": "exact published archive smoke test",
+                "runtime_evidence": {
+                    "result": "PASS", "archive_sha256": "f" * 64,
+                    "device_test_run_url": "https://github.com/example/repo/actions/runs/1",
+                },
+            }},
+        })
+        write_json(self.metadata_path, self.metadata)
+        package = build_catalogue(self.evidence, self.metadata_path, self.classification_path)["packages"][0]
+        self.assertEqual(package["status"], "supported")
+        self.assertEqual(package["archive_sha256"], "f" * 64)
 
     def test_supported_override_requires_exact_archive_runtime_proof(self):
         self.set_classification({
