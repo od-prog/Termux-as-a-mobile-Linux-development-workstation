@@ -16,7 +16,7 @@
 | unavailable | 0 |
 | unsupported | 0 |
 
-The complete package/version/architecture/dependency/archive-checksum list is [packages.csv](packages.csv).
+The complete package/version/architecture/dependency/archive-checksum list is [packages.csv](packages.csv). Each row also identifies the upstream source repository/revision, whether the workstation itself maintains that package, and the distribution-integration repository.
 
 The visible APT index has 11 same-version archive-hash mismatches against this build candidate; see [source-evidence.json](source-evidence.json) for the full list. All entries remain experimental because the catalogue snapshot is not fully reconciled to the published index and the latest device installation run did not complete.
 
