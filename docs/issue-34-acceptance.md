@@ -12,7 +12,7 @@ Issue: [#34 — Publish a curated package catalogue and package support policy](
 
 ## Remaining before issue closure
 
-- Expanded GitHub Actions validation passed on code head `071dbdd2aec8bf17531069032c192853dbf2076c` in run [51338964946](https://github.com/od-prog/Termux-as-a-mobile-Linux-development-workstation/actions/runs/51338964946): Python compilation, all 23 catalogue/signature/profile tests, four curated profile validations, and generated-profile freshness check passed.
+- Expanded GitHub Actions validation passed on code head `37d8f0aa7fcc81e7d46e07fd27f8d10f7e37138e` in run [51339377342](https://github.com/od-prog/Termux-as-a-mobile-Linux-development-workstation/actions/runs/51339377342): Python compilation, all 24 catalogue/signature/profile tests, four curated profile validations, and generated-profile freshness check passed.
 - Published `InRelease` and detached `Release.gpg` signatures now verify with `gpgv 2.4.7` against the keyring committed at the recorded `termux-app` source commit. Fingerprint and byte hashes are recorded in [source-evidence.json](../catalogue/source-evidence.json).
 - Exact-hash-linked installation/runtime/lifecycle evidence remains a separate support-promotion gate; no package is promoted by this issue's catalogue work. The current device diagnostic did not reach dpkg installation. The device-side work remains isolated to `od-prog/termux-app`; this workstation PR records the evidence but does not modify app/device workflows.
 - Resolve and document the dpkg pyunbound disappearance anomaly before claiming clean transaction behavior for the affected installation path.
