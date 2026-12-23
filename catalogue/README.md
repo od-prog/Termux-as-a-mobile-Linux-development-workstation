@@ -18,6 +18,6 @@
 
 The complete package/version/architecture/dependency/archive-checksum list is [packages.csv](packages.csv).
 
-All 214 downloaded `.deb` files independently matched their provenance SHA-256 and byte-size records. The visible APT index has 11 same-version archive-hash mismatches against this build candidate; see `catalogue/source-evidence.json`. All entries remain experimental because the catalogue snapshot is not fully reconciled to the published index and the latest device installation run did not complete.
+The visible APT index has 11 same-version archive-hash mismatches against this build candidate; see [source-evidence.json](source-evidence.json) for the full list. All entries remain experimental because the catalogue snapshot is not fully reconciled to the published index and the latest device installation run did not complete.
 
 See [package support policy](../docs/package-support-policy.md) for status definitions, evidence thresholds, ownership, lifecycle and limitations.
