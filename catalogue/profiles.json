@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "target": {
+    "application_id": "com.termux.dev",
+    "abi": "arm64-v8a",
+    "package_architecture": [
+      "aarch64",
+      "all"
+    ],
+    "prefix": "/data/data/com.termux.dev/files/usr"
+  },
+  "selection_note": "These are curated workload groupings over the current published package inventory, not claims of runtime support. Package status remains authoritative from packages.csv; all current members are experimental.",
+  "profiles": [
+    {
+      "id": "core-development",
+      "title": "Core development workstation",
+      "description": "Shell, source control, text/file utilities, downloads and archive handling for a minimal native development environment.",
+      "packages": [
+        "bash",
+        "coreutils",
+        "curl",
+        "ca-certificates",
+        "diffutils",
+        "findutils",
+        "git",
+        "grep",
+        "less",
+        "make",
+        "sed",
+        "tar",
+        "xz-utils",
+        "zstd"
+      ]
+    },
+    {
+      "id": "native-build-toolchain",
+      "title": "Native C/C++ and LLVM toolchain",
+      "description": "Compiler, linker, build system, NDK sysroot and supporting runtime/toolchain libraries.",
+      "packages": [
+        "binutils",
+        "binutils-cross",
+        "clang",
+        "cmake",
+        "lld",
+        "llvm",
+        "llvm-tools",
+        "make",
+        "ndk-sysroot",
+        "libc++",
+        "libcompiler-rt",
+        "libllvm",
+        "libpolly"
+      ]
+    },
+    {
+      "id": "python-development",
+      "title": "Python development",
+      "description": "Python interpreter, packaging bootstrap assets, common runtime libraries and optional GUI/XCB integration.",
+      "packages": [
+        "python",
+        "python-ensurepip-wheels",
+        "python-tkinter",
+        "python-xcbgen",
+        "sqlite",
+        "libsqlite",
+        "libffi",
+        "openssl",
+        "ca-certificates",
+        "curl",
+        "gdbm",
+        "readline",
+        "ncurses"
+      ]
+    },
+    {
+      "id": "version-control",
+      "title": "Version control and source workflows",
+      "description": "Git front ends and SVN interoperability with the supporting APR/Serf libraries.",
+      "packages": [
+        "git",
+        "git-gitk",
+        "git-gui",
+        "git-svn",
+        "subversion",
+        "subversion-perl",
+        "serf",
+        "apr",
+        "apr-util"
+      ]
+    }
+  ]
+}
