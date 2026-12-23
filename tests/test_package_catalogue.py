@@ -72,6 +72,8 @@ class PackageCatalogueTests(unittest.TestCase):
         self.assertEqual(len(first["packages"]), 1)
         self.assertEqual(first["packages"][0]["status"], "experimental")
         self.assertEqual(first["packages"][0]["archive_sha256"], self.record["sha256"])
+        self.assertEqual(first["packages"][0]["source_repository"], "termux/termux-packages")
+        self.assertFalse(first["packages"][0]["workstation_maintained"])
 
     def test_rejects_malformed_json(self):
         self.metadata_path.write_text("{not-json", encoding="utf-8")
