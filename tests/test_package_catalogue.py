@@ -34,6 +34,20 @@ class PackageCatalogueTests(unittest.TestCase):
             "prefix": PREFIX, "architecture": "aarch64",
             "package_count": 1, "device_test_run_id": "67890",
             "publication": {
+                "github_pages_artifact_sha256": "sha256:" + "c" * 64,
+                "signature_verification": {
+                    "result": "PASS", "method": "gpgv",
+                    "published_keyring_matches_source_bytes": True,
+                    "source_keyring_commit": "c" * 40,
+                    "source_keyring_sha256": "d" * 64,
+                    "published_keyring_sha256": "d" * 64,
+                    "signer_fingerprint": "A" * 40,
+                    "inrelease_sha256": "e" * 64,
+                    "release_sha256": "f" * 64,
+                    "release_gpg_sha256": "1" * 64,
+                    "signed_metadata": ["InRelease", "Release.gpg"],
+                    "published_artifact_zip_sha256": "c" * 64,
+                },
                 "published_pool_verification": {
                     "result": "PASS", "package_count": 1, "pool_archive_count": 1,
                     "index_exact_match_count": 1, "manifest_exact_match_count": 1,
@@ -121,6 +135,12 @@ class PackageCatalogueTests(unittest.TestCase):
         self.set_classification({"schema": 1, "default_status": "verified-ish", "overrides": {}})
         with self.assertRaisesRegex(CatalogueError, "invalid classification"):
             load_classification(self.classification_path)
+
+    def test_rejects_unverified_apt_publication_signature(self):
+        self.metadata["publication"]["signature_verification"]["result"] = "FAIL"
+        write_json(self.metadata_path, self.metadata)
+        with self.assertRaisesRegex(CatalogueError, "signature or source trust-anchor"):
+            build_catalogue(self.evidence, self.metadata_path, self.classification_path)
 
     def test_publication_repair_changes_published_hash_and_dependencies(self):
         self.metadata["publication"]["runtime_dependency_repairs"] = {
