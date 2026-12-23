@@ -34,3 +34,5 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate curated package profiles
         run: python scripts/validate_package_profiles.py
+      - name: Ensure generated profile documentation is current
+        run: git diff --exit-code -- catalogue/profiles.md
