@@ -52,6 +52,9 @@ class PackageCatalogueTests(unittest.TestCase):
                     "result": "PASS", "package_count": 1, "pool_archive_count": 1,
                     "index_exact_match_count": 1, "manifest_exact_match_count": 1,
                     "size_mismatch_count": 0, "index_hash_mismatch_count": 0,
+                    "reaudited_package_count": 1, "reaudit_pass_count": 1,
+                    "reaudit_index_identity_dependency_mismatch_count": 0,
+                    "all_repaired_payload_data_archives_byte_identical": True,
                 },
                 "runtime_dependency_repairs": {
                     "schema": 1, "result": "PASS", "repaired_package_count": 0,
@@ -135,6 +138,12 @@ class PackageCatalogueTests(unittest.TestCase):
         self.set_classification({"schema": 1, "default_status": "verified-ish", "overrides": {}})
         with self.assertRaisesRegex(CatalogueError, "invalid classification"):
             load_classification(self.classification_path)
+
+    def test_rejects_incomplete_published_archive_reaudit(self):
+        self.metadata["publication"]["published_pool_verification"]["reaudit_pass_count"] = 0
+        write_json(self.metadata_path, self.metadata)
+        with self.assertRaisesRegex(CatalogueError, "published pool/index/manifest"):
+            build_catalogue(self.evidence, self.metadata_path, self.classification_path)
 
     def test_rejects_unverified_apt_publication_signature(self):
         self.metadata["publication"]["signature_verification"]["result"] = "FAIL"
