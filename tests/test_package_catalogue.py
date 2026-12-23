@@ -30,7 +30,8 @@ class PackageCatalogueTests(unittest.TestCase):
             "app_commit": "c" * 40, "package_build_run_id": "12345",
             "package_archive_artifact_sha256": "sha256:" + "a" * 64,
             "package_evidence_artifact_sha256": "sha256:" + "b" * 64,
-            "source_ref": "d" * 40, "prefix": PREFIX, "architecture": "aarch64",
+            "source_repository": "termux/termux-packages", "source_ref": "d" * 40,
+            "prefix": PREFIX, "architecture": "aarch64",
             "package_count": 1, "device_test_run_id": "67890",
         }
         self.record = {
