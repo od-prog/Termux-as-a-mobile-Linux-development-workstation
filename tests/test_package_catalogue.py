@@ -196,6 +196,9 @@ class PackageCatalogueTests(unittest.TestCase):
                 "runtime_evidence": {
                     "result": "PASS", "archive_sha256": "f" * 64,
                     "device_test_run_url": "https://github.com/example/repo/actions/runs/1",
+                    "install_result": "PASS",
+                    "runtime_result": "PASS",
+                    "lifecycle_result": "PASS",
                 },
             }},
         })
@@ -203,6 +206,22 @@ class PackageCatalogueTests(unittest.TestCase):
         package = build_catalogue(self.evidence, self.metadata_path, self.classification_path)["packages"][0]
         self.assertEqual(package["status"], "supported")
         self.assertEqual(package["archive_sha256"], "f" * 64)
+
+    def test_supported_override_requires_install_runtime_and_lifecycle_passes(self):
+        self.set_classification({
+            "schema": 1, "default_status": "experimental",
+            "overrides": {"demo": {
+                "status": "supported", "reason": "test",
+                "runtime_evidence": {
+                    "result": "PASS", "archive_sha256": self.record["sha256"],
+                    "device_test_run_url": "https://github.com/example/repo/actions/runs/123",
+                    "install_result": "PASS", "runtime_result": "PASS",
+                    "lifecycle_result": "FAIL",
+                },
+            }},
+        })
+        with self.assertRaisesRegex(CatalogueError, "lifecycle_result=PASS"):
+            load_classification(self.classification_path)
 
     def test_supported_override_requires_exact_archive_runtime_proof(self):
         self.set_classification({
@@ -212,6 +231,9 @@ class PackageCatalogueTests(unittest.TestCase):
                 "runtime_evidence": {
                     "result": "PASS", "archive_sha256": "f" * 64,
                     "device_test_run_url": "https://github.com/example/repo/actions/runs/1",
+                    "install_result": "PASS",
+                    "runtime_result": "PASS",
+                    "lifecycle_result": "PASS",
                 },
             }},
         })
