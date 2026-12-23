@@ -157,6 +157,10 @@ def load_publication_repairs(metadata: dict, records: list[dict]) -> dict[str, d
         or verification.get("manifest_exact_match_count") != len(records)
         or verification.get("size_mismatch_count") != 0
         or verification.get("index_hash_mismatch_count") != 0
+        or verification.get("reaudited_package_count") != len(records)
+        or verification.get("reaudit_pass_count") != len(records)
+        or verification.get("reaudit_index_identity_dependency_mismatch_count") != 0
+        or verification.get("all_repaired_payload_data_archives_byte_identical") is not True
     ):
         raise CatalogueError("published pool/index/manifest reconciliation failed")
     signature = publication.get("signature_verification")
