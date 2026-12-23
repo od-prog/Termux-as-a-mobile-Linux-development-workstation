@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "app_repository": "od-prog/termux-app",
+  "app_commit": "c9c2034600bd0a854c21cc9080883d2790c64d2c",
+  "app_commit_url": "https://github.com/od-prog/termux-app/commit/c9c2034600bd0a854c21cc9080883d2790c64d2c",
+  "package_build_run_id": "51059921234",
+  "package_build_run_url": "https://github.com/od-prog/termux-app/actions/runs/51059921234",
+  "package_archive_artifact": "termux-custom-prefix-debs-c9c2034600bd0a854c21cc9080883d2790c64d2c-51059921234-1",
+  "package_archive_artifact_sha256": "sha256:cde2a4313c26dcd9618c0d3f36720f693419e03956986b6cc63d889892a626fb",
+  "package_evidence_artifact": "custom-prefix-package-evidence-51059921234-1",
+  "package_evidence_artifact_sha256": "sha256:f13867fd72b02feaf115ad9fc3667f511b3928971df7754857936752f307f064",
+  "package_evidence_artifact_url": "https://github.com/od-prog/termux-app/actions/runs/51059921234/artifacts/17570578581",
+  "source_repository": "termux/termux-packages",
+  "source_ref": "4ab6d15787bd8e7bf697f78e73c008bad0037c55",
+  "source_ref_url": "https://github.com/termux/termux-packages/commit/4ab6d15787bd8e7bf697f78e73c008bad0037c55",
+  "prefix": "/data/data/com.termux.dev/files/usr",
+  "architecture": "aarch64",
+  "package_count": 214,
+  "package_set_audit_result": "PASS",
+  "package_set_audit_url": "https://github.com/od-prog/termux-app/blob/c9c2034600bd0a854c21cc9080883d2790c64d2c/scripts/ci/validate_custom_prefix_package_set.py",
+  "device_test_run_id": "51279359037",
+  "device_test_run_url": "https://github.com/od-prog/termux-app/actions/runs/51279359037",
+  "device_test_result": "cancelled_before_package_installation_completed",
+  "historical_device_test_run_id": "50687602634",
+  "historical_device_test_run_url": "https://github.com/od-prog/termux-app/actions/runs/50687602634",
+  "historical_device_test_app_commit": "1a6c1efd25969c9397ee96253ed793f5b6ff98dd",
+  "historical_device_test_note": "A prior device run passed its own checks for clang, git, python, make and cmake and exercised a Git downgrade/upgrade, but it used an earlier app/package artifact. Its report also records pyunbound disappearance during dpkg unpack. It is not exact archive-hash-linked runtime evidence for this catalogue snapshot.",
+  "published_index_snapshot": {
+    "inrelease_url": "https://raw.githubusercontent.com/od-prog/termux-app/gh-pages/apt/dists/stable/InRelease",
+    "packages_index_url": "https://raw.githubusercontent.com/od-prog/termux-app/gh-pages/apt/dists/stable/main/binary-aarch64/Packages",
+    "inrelease_date": "Tue, 22 Dec 2026 12:40:43 GMT",
+    "inrelease_declared_packages_sha256": "ae11c18c5650631e46d601f0aaaa253f46fa60b22e232b9022cde717302a8e05",
+    "inrelease_declared_packages_size_bytes": 87049,
+    "observed_index_package_count": 214,
+    "observed_architecture_counts": {
+      "aarch64": 199,
+      "all": 15
+    },
+    "reconciliation_status": "214_of_214_published_pool_archives_match_Packages_index_and_manifest; 11_build_candidate_hash_differences_explained_by_runtime_dependency_repairs",
+    "reconciliation_observed_at": "2026-12-23",
+    "reconciled_package_count": 214,
+    "missing_package_count": 0,
+    "build_candidate_vs_published_archive": {
+      "package_count": 214,
+      "exact_hash_match_count": 203,
+      "dependency_repaired_package_count": 11,
+      "explained_difference_count": 11,
+      "unexplained_difference_count": 0,
+      "differences": [
+        {
+          "package": "binutils-cross",
+          "version": "2.47",
+          "build_candidate_sha256": "e15e5170bc1e94018aec5742f85008157fc9cc4c737c1b96c6caf11fd40c4cd3",
+          "published_archive_sha256": "d89913101cd68e7dd3368d5dda8cddccca1085155febd4c9879972a45f0b297a"
+        },
+        {
+          "package": "blk-utils",
+          "version": "2.42.4",
+          "build_candidate_sha256": "f0fa327502cea79c2e6dc8372e398f8adaf5d67c6f0244f668f87f341d394979",
+          "published_archive_sha256": "893cbe5ecf7f36b585fbe073b42807d313b8a964d7f40372cff0b0611559ef8f"
+        },
+        {
+          "package": "cmake-curses-gui",
+          "version": "4.5.1",
+          "build_candidate_sha256": "3f62ab64ece264277cf8466cd5e07dbcb58484e2e7c06ac872b658fdc32143ea",
+          "published_archive_sha256": "21272fd3ca7b3ffa8045acf701b4ae8048183b8dbefce037a5b1323014f82e37"
+        },
+        {
+          "package": "cmake",
+          "version": "4.5.1",
+          "build_candidate_sha256": "18ec6707461eec1ae282c77fdd8d8723a47dccee00abdcdc6c73f6ce644bedee",
+          "published_archive_sha256": "e2d2ef307667ee927c2eed704aa0d4e5f0598ca1b3a3c533b107f3c0250d6e31"
+        },
+        {
+          "package": "findutils",
+          "version": "4.11.0",
+          "build_candidate_sha256": "fbfb453ff45f50e1aeba6fdd129d8a6b522ed80f30dd4009aa0a6413148fd3cc",
+          "published_archive_sha256": "a5aa5db109117af6bd4ecfa008492c7bbbe142e552384797d47824fea054b90e"
+        },
+        {
+          "package": "libcurl",
+          "version": "8.24.0",
+          "build_candidate_sha256": "ea1109b18b2edfb1716ee6a6697140c1e258d0477b27d872ffe84f65ac7f0c74",
+          "published_archive_sha256": "3215a0a43fdcfba8d2d1752c95fbe28967fdaf1b026121cf9b7579d6b0cf507e"
+        },
+        {
+          "package": "libmagic",
+          "version": "5.48-3",
+          "build_candidate_sha256": "5ecd00d081992ba08961153b2cc822559cd050f7c0c88a479c9211389642d333",
+          "published_archive_sha256": "798c82eff4a26bd4e927f11e6f726100d36e64461cd5a9b53b8b7e1687629f19"
+        },
+        {
+          "package": "sed",
+          "version": "4.10",
+          "build_candidate_sha256": "336d559ab21e5835b84ec27dfde352ff4df998b6846c05d28e66d03ec9c9126d",
+          "published_archive_sha256": "8cfa9405a55464fdb8fe1d775b5b7be8ee7e97e22b8fb4f0ecb2acfbc639937e"
+        },
+        {
+          "package": "subversion-perl",
+          "version": "1.15.0-1",
+          "build_candidate_sha256": "d7afdf9af5cf83c261e815425792964616b1fea1466fb4f704dd87043cc44a16",
+          "published_archive_sha256": "8c45c3144cd3a5bcdae92929e0121dd15f6e11d608f113c4a70e4a1dec93e0d4"
+        },
+        {
+          "package": "subversion",
+          "version": "1.15.0-1",
+          "build_candidate_sha256": "e75833965a210319fd56895adc8ea98c3493c0ab5a6f238e9bc9d36be796a94a",
+          "published_archive_sha256": "cfcbce6101799885dab830a2f29b88183a325f7e9878260d6e9923ae83c2cf5f"
+        },
+        {
+          "package": "util-linux",
+          "version": "2.42.4",
+          "build_candidate_sha256": "5b2c887ce5a055d43a9a62c1bc0d1eb33f1684482a5318d3d3c3502c6273e6ac",
+          "published_archive_sha256": "61bde5b728a0546db50ab3ce9131ce31ff34010ef5531f0600c84cd6d4422546"
+        }
+      ]
+    },
+    "published_pool_vs_index": {
+      "package_count": 214,
+      "exact_sha256_matches": 214,
+      "hash_mismatches": 0,
+      "exact_size_matches": 214,
+      "size_mismatches": 0
+    },
+    "build_candidate_hash_matches_to_published_index": 203
+  },
+  "archive_payload_verification": {
+    "observed_on": "2026-12-23",
+    "artifact_id": 17571577374,
+    "artifact_name": "termux-custom-prefix-debs-c9c2034600bd0a854c21cc9080883d2790c64d2c-51059921234-1",
+    "artifact_zip_sha256": "sha256:cde2a4313c26dcd9618c0d3f36720f693419e03956986b6cc63d889892a626fb",
+    "deb_files_checked": 214,
+    "provenance_records_checked": 214,
+    "sha256_mismatches": 0,
+    "size_mismatches": 0,
+    "method": "Independently SHA-256 hashed every .deb member in the downloaded package archive ZIP and compared its byte length and digest with the corresponding provenance JSON record."
+  },
+  "publication": {
+    "apt_evidence_artifact_id": 17633287432,
+    "apt_evidence_artifact_name": "custom-prefix-apt-evidence-51059921234",
+    "apt_evidence_artifact_sha256": "sha256:7c933e11b329afeacdf47196fed3796b87f457856d05b296bf661ddcc76d166c",
+    "github_pages_artifact_id": 17633189347,
+    "github_pages_artifact_name": "github-pages",
+    "github_pages_artifact_sha256": "sha256:9c7a6878e436499ac00a584efe1b51606c2a003f99a09add20dbafe12b1869bd",
+    "github_pages_commit": "9c6ff7f966af672fc4673fd8016ad024263afd91",
+    "github_pages_workflow_run_id": "51263884779",
+    "published_pool_verification": {
+      "result": "PASS",
+      "package_count": 214,
+      "pool_archive_count": 214,
+      "index_exact_match_count": 214,
+      "manifest_exact_match_count": 214,
+      "size_mismatch_count": 0,
+      "index_hash_mismatch_count": 0,
+      "reaudited_package_count": 214,
+      "reaudit_pass_count": 214,
+      "reaudit_index_identity_dependency_mismatch_count": 0,
+      "all_repaired_payload_data_archives_byte_identical": true,
+      "observed_on": "2026-12-23"
+    },
+    "runtime_dependency_repairs": {
+      "schema": 1,
+      "result": "PASS",
+      "repaired_package_count": 11,
+      "repaired_archives": [
+        {
+          "package": "binutils-cross",
+          "archive": "binutils-cross_2.47_aarch64.deb",
+          "original_sha256": "e15e5170bc1e94018aec5742f85008157fc9cc4c737c1b96c6caf11fd40c4cd3",
+          "repaired_sha256": "d89913101cd68e7dd3368d5dda8cddccca1085155febd4c9879972a45f0b297a",
+          "original_size": 2339104,
+          "repaired_size": 2339116,
+          "added_dependencies": [
+            "binutils",
+            "zlib",
+            "zstd"
+          ]
+        },
+        {
+          "package": "blk-utils",
+          "archive": "blk-utils_2.42.4_aarch64.deb",
+          "original_sha256": "f0fa327502cea79c2e6dc8372e398f8adaf5d67c6f0244f668f87f341d394979",
+          "repaired_sha256": "893cbe5ecf7f36b585fbe073b42807d313b8a964d7f40372cff0b0611559ef8f",
+          "original_size": 184884,
+          "repaired_size": 184880,
+          "added_dependencies": [
+            "ncurses"
+          ]
+        },
+        {
+          "package": "cmake-curses-gui",
+          "archive": "cmake-curses-gui_4.5.1_aarch64.deb",
+          "original_sha256": "3f62ab64ece264277cf8466cd5e07dbcb58484e2e7c06ac872b658fdc32143ea",
+          "repaired_sha256": "21272fd3ca7b3ffa8045acf701b4ae8048183b8dbefce037a5b1323014f82e37",
+          "original_size": 2621200,
+          "repaired_size": 2621212,
+          "added_dependencies": [
+            "libandroid-execinfo"
+          ]
+        },
+        {
+          "package": "cmake",
+          "archive": "cmake_4.5.1_aarch64.deb",
+          "original_sha256": "18ec6707461eec1ae282c77fdd8d8723a47dccee00abdcdc6c73f6ce644bedee",
+          "repaired_sha256": "e2d2ef307667ee927c2eed704aa0d4e5f0598ca1b3a3c533b107f3c0250d6e31",
+          "original_size": 11208328,
+          "repaired_size": 11208332,
+          "added_dependencies": [
+            "libandroid-execinfo"
+          ]
+        },
+        {
+          "package": "findutils",
+          "archive": "findutils_4.11.0_aarch64.deb",
+          "original_sha256": "fbfb453ff45f50e1aeba6fdd129d8a6b522ed80f30dd4009aa0a6413148fd3cc",
+          "repaired_sha256": "a5aa5db109117af6bd4ecfa008492c7bbbe142e552384797d47824fea054b90e",
+          "original_size": 261512,
+          "repaired_size": 261516,
+          "added_dependencies": [
+            "libandroid-selinux"
+          ]
+        },
+        {
+          "package": "libcurl",
+          "archive": "libcurl_8.24.0_aarch64.deb",
+          "original_sha256": "ea1109b18b2edfb1716ee6a6697140c1e258d0477b27d872ffe84f65ac7f0c74",
+          "repaired_sha256": "3215a0a43fdcfba8d2d1752c95fbe28967fdaf1b026121cf9b7579d6b0cf507e",
+          "original_size": 1058108,
+          "repaired_size": 1058104,
+          "added_dependencies": [
+            "zstd"
+          ]
+        },
+        {
+          "package": "libmagic",
+          "archive": "libmagic_5.48-3_aarch64.deb",
+          "original_sha256": "5ecd00d081992ba08961153b2cc822559cd050f7c0c88a479c9211389642d333",
+          "repaired_sha256": "798c82eff4a26bd4e927f11e6f726100d36e64461cd5a9b53b8b7e1687629f19",
+          "original_size": 397236,
+          "repaired_size": 397248,
+          "added_dependencies": [
+            "libbz2",
+            "liblzma",
+            "zstd"
+          ]
+        },
+        {
+          "package": "sed",
+          "archive": "sed_4.10_aarch64.deb",
+          "original_sha256": "336d559ab21e5835b84ec27dfde352ff4df998b6846c05d28e66d03ec9c9126d",
+          "repaired_sha256": "8cfa9405a55464fdb8fe1d775b5b7be8ee7e97e22b8fb4f0ecb2acfbc639937e",
+          "original_size": 123816,
+          "repaired_size": 123828,
+          "added_dependencies": [
+            "libandroid-selinux"
+          ]
+        },
+        {
+          "package": "subversion-perl",
+          "archive": "subversion-perl_1.15.0-1_aarch64.deb",
+          "original_sha256": "d7afdf9af5cf83c261e815425792964616b1fea1466fb4f704dd87043cc44a16",
+          "repaired_sha256": "8c45c3144cd3a5bcdae92929e0121dd15f6e11d608f113c4a70e4a1dec93e0d4",
+          "original_size": 791348,
+          "repaired_size": 791360,
+          "added_dependencies": [
+            "libbz2",
+            "liblzma",
+            "zstd"
+          ]
+        },
+        {
+          "package": "subversion",
+          "archive": "subversion_1.15.0-1_aarch64.deb",
+          "original_sha256": "e75833965a210319fd56895adc8ea98c3493c0ab5a6f238e9bc9d36be796a94a",
+          "repaired_sha256": "cfcbce6101799885dab830a2f29b88183a325f7e9878260d6e9923ae83c2cf5f",
+          "original_size": 1400524,
+          "repaired_size": 1400528,
+          "added_dependencies": [
+            "libbz2",
+            "liblzma",
+            "zstd"
+          ]
+        },
+        {
+          "package": "util-linux",
+          "archive": "util-linux_2.42.4_aarch64.deb",
+          "original_sha256": "5b2c887ce5a055d43a9a62c1bc0d1eb33f1684482a5318d3d3c3502c6273e6ac",
+          "repaired_sha256": "61bde5b728a0546db50ab3ce9131ce31ff34010ef5531f0600c84cd6d4422546",
+          "original_size": 798436,
+          "repaired_size": 798436,
+          "added_dependencies": [
+            "libmount",
+            "python"
+          ]
+        }
+      ]
+    },
+    "signature_verification": {
+      "result": "PASS",
+      "method": "gpgv",
+      "verifier_version": "gpgv 2.4.7",
+      "signed_metadata": [
+        "InRelease",
+        "Release.gpg"
+      ],
+      "inrelease_sha256": "78cfcb77c23554ba7369be6a46140f8ac89f9597ccae08a3fea1b5424ffb31a1",
+      "release_sha256": "480590d2327e32e96b4a575a0343318442106d82c10428cc1d4d169d01f45c71",
+      "release_gpg_sha256": "cabd557c7a15a760a553ef16ac8c7a85b9e18a3ceee30da8e792c94cbbd83811",
+      "published_keyring_sha256": "2d88ea3144b0bf95c61323691a0b87ce891e8a90a1ac8249db71b3b8750fa6d7",
+      "source_keyring_git_blob_sha": "59538c42f24c0b60b21e0eee699cacbd31a13f45",
+      "source_keyring_path": "scripts/ci/apt/custom-prefix-archive-keyring.gpg",
+      "source_keyring_commit": "c9c2034600bd0a854c21cc9080883d2790c64d2c",
+      "published_keyring_matches_source_bytes": true,
+      "signer_fingerprint": "FA3251D5B51174AC7D57F487C6BF919D85CB287B",
+      "signer_uid": "Termux Custom Prefix APT (com.termux.dev) <apt@od-prog.github.io>",
+      "signature_created_at": "2026-12-23T06:14:51Z",
+      "published_artifact_id": 17633189347,
+      "published_artifact_zip_sha256": "9c7a6878e436499ac00a584efe1b51606c2a003f99a09add20dbafe12b1869bd",
+      "trust_anchor_note": "The published keyring bytes are identical to the keyring committed at the recorded app source commit; verification is not based solely on a key shipped beside the signature.",
+      "source_keyring_sha256": "2d88ea3144b0bf95c61323691a0b87ce891e8a90a1ac8249db71b3b8750fa6d7",
+      "verified_with_repository_script": true,
+      "verifier_script_path": "scripts/verify_apt_publication.py",
+      "verifier_script_blob_sha": "2b584b1930a9f5a4b4b3d2c6b3a0c78f1f051b07",
+      "verifier_script_result": "PASS against the exact published gh-pages artifact; source and published keyring bytes match; both signatures validate"
+    }
+  }
+}

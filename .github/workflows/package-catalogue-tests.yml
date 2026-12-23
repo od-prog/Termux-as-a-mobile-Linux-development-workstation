@@ -1,0 +1,38 @@
+name: Package catalogue validation
+
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "catalogue/**"
+      - "docs/package-support-policy.md"
+      - ".github/workflows/package-catalogue-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "catalogue/**"
+      - "docs/package-support-policy.md"
+      - ".github/workflows/package-catalogue-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile scripts and tests
+        run: python -m compileall -q scripts tests
+      - name: Run catalogue and policy tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Validate curated package profiles
+        run: python scripts/validate_package_profiles.py
+      - name: Ensure generated profile documentation is current
+        run: git diff --exit-code -- catalogue/profiles.md

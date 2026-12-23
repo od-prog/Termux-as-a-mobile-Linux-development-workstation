@@ -1,6 +1,6 @@
 # Cross-repository delivery crosswalk
 
-**Snapshot date:** 2026-12-21  
+**Snapshot date:** 2026-12-23  
 **Purpose:** One evidence-based map of the workstation, custom Termux application, installer, local AI, and ESP32 work. This document reconciles existing work; it does not replace issue history or create a new delivery phase.
 
 ## 1. Authority and status rules
@@ -131,7 +131,11 @@ The device run used the APK from run 50428110334 and the device-test script at `
 
 ### Current cross-repository handoff
 
-The custom-app acceptance blockers #13 and #19 and release gate #20 are closed. No clean-device blocker remains in the app tracker based on current evidence. The next workstation work should use the app's validated package foundation to deliver G3 toolchain/workspace profiles, then G4/G5 capabilities, with hardware-dependent claims tested under the workstation support matrix.
+The earlier app acceptance blockers #13 and #19 and release gate #20 were closed against their own release candidate and remain historical evidence for that candidate. Do not generalize those passes to later package artifacts: package build run [51059921234](https://github.com/od-prog/termux-app/actions/runs/51059921234) produced the 214-package evidence set used by workstation issue #34, while the later device run [51279359037](https://github.com/od-prog/termux-app/actions/runs/51279359037) did not complete the requested package installation. Its diagnostic artifact [17640838614](https://github.com/od-prog/termux-app/actions/runs/51279359037/artifacts/17640838614) shows APT stopped during the libllvm download after libcompiler-rt; ADB shell status was 255, no dpkg unpack or installed-package report was produced, and the cause remains unknown.
+
+Workstation issue #34 now has draft PR [#53](https://github.com/od-prog/Termux-as-a-mobile-Linux-development-workstation/pull/53) on branch `docs/34-package-catalogue-policy`. It adds a provenance-generated 214-row catalogue, four curated workload profiles, support policy, publication-repair reconciliation, and source-anchored APT signature verification. The published APT artifact [run 51263884779](https://github.com/od-prog/termux-app/actions/runs/51263884779) reconciles 214/214 pool archives to the signed index and manifest; the InRelease and detached Release signatures verify against the keyring committed at the recorded app source revision. Workstation CI [run 51338964946](https://github.com/od-prog/Termux-as-a-mobile-Linux-development-workstation/actions/runs/51338964946) passed 23 tests, profile validation, and generated-profile freshness. All 214 catalogue entries remain experimental pending exact-published-hash installation, runtime and lifecycle evidence.
+
+The device diagnostic remains app-repository work. Keep any correction to the ADB/device test workflow isolated in `od-prog/termux-app`; do not duplicate it in the workstation repository. The workstation should consume its resulting run/artifact evidence and keep package support claims conservative.
 
 Historical failures (including run 50139325106's bootstrap `apt-get check` failure and earlier artifact/runner failures) remain useful diagnostic history, but are superseded by the later passing run. Do not present them as current blockers.
 ## 8. AI and physical-computing implementation sequence

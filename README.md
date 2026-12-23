@@ -47,9 +47,13 @@ This project does **not** aim to replace a full Linux PC or promise unsupported 
 
 See [docs/roadmap.md](docs/roadmap.md) for issue sequencing and phase exit criteria. See [the cross-repository delivery crosswalk](docs/delivery-crosswalk.md) for ownership, evidence, and current handoffs with the custom app repository.
 
+## Custom-prefix package catalogue
+
+The workstation's separate custom-prefix package inventory, curated workload profiles, and support policy are published in the [package catalogue](catalogue/README.md), [curated profiles](catalogue/profiles.md), and [support policy](docs/package-support-policy.md). The current snapshot targets `com.termux.dev` on ARM64 Android; all 214 package records are experimental until exact-published-hash device installation, runtime, and lifecycle evidence is available. This catalogue does not imply compatibility with the official `com.termux` prefix.
+
 ## Getting started
 
-The project is currently in planning. Do not treat proposed commands as a universally validated installer yet. Device model, Android version, ABI, available storage, and Termux installation source can affect compatibility.
+The project is under staged implementation. Some foundations and package evidence are available, but the complete workstation installer and all device profiles are not yet universally validated. Do not treat proposed commands as a universally validated installer. Device model, Android version, ABI, available storage, and Termux installation source can affect compatibility.
 
 Start with:
 1. Install Termux from one supported distribution source.
