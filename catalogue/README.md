@@ -7,7 +7,7 @@
 - Upstream package source: [4ab6d15787bd8e7bf697f78e73c008bad0037c55](https://github.com/termux/termux-packages/commit/4ab6d15787bd8e7bf697f78e73c008bad0037c55)
 - Custom prefix: /data/data/com.termux.dev/files/usr
 - Package records: **214**
-- Published APT index comparison: **203/214 exact archive hashes; 11 mismatches; 0 missing package identities**
+- Published APT snapshot: **214/214 pool archives match the Packages index and publication manifest; 11 build-candidate hash differences are explained by recorded dependency repairs**
 
 | Status | Count |
 |---|---:|
@@ -18,6 +18,6 @@
 
 The complete package/version/architecture/dependency/archive-checksum list is [packages.csv](packages.csv). Each row also identifies the upstream source repository/revision, whether the workstation itself maintains that package, and the distribution-integration repository.
 
-The visible APT index has 11 same-version archive-hash mismatches against this build candidate; see [source-evidence.json](source-evidence.json) for the full list. All entries remain experimental because the catalogue snapshot is not fully reconciled to the published index and the latest device installation run did not complete.
+The 11 build-candidate hash differences are intentional publication-time dependency repairs: the APT pipeline adds missing runtime dependencies to each package's control metadata without changing its data payload. The catalogue records both `build_candidate_sha256` and the exact published `archive_sha256`, and its `depends` field reflects the published package metadata. The published pool, Packages index and manifest reconcile for all 214 archives; 214 post-repair audits pass. All entries remain experimental because exact-hash-linked device installation, runtime and lifecycle evidence is still incomplete. The InRelease signature was not independently verified in this workstation audit. See [source-evidence.json](source-evidence.json) for artifact identities and all 11 repair records.
 
 See [package support policy](../docs/package-support-policy.md) for status definitions, evidence thresholds, ownership, lifecycle and limitations.
