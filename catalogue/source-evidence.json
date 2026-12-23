@@ -127,5 +127,16 @@
         "published_index_sha256": "61bde5b728a0546db50ab3ce9131ce31ff34010ef5531f0600c84cd6d4422546"
       }
     ]
+  },
+  "archive_payload_verification": {
+    "observed_on": "2026-12-23",
+    "artifact_id": 17571577374,
+    "artifact_name": "termux-custom-prefix-debs-c9c2034600bd0a854c21cc9080883d2790c64d2c-51059921234-1",
+    "artifact_zip_sha256": "sha256:cde2a4313c26dcd9618c0d3f36720f693419e03956986b6cc63d889892a626fb",
+    "deb_files_checked": 214,
+    "provenance_records_checked": 214,
+    "sha256_mismatches": 0,
+    "size_mismatches": 0,
+    "method": "Independently SHA-256 hashed every .deb member in the downloaded package archive ZIP and compared its byte length and digest with the corresponding provenance JSON record."
   }
 }
