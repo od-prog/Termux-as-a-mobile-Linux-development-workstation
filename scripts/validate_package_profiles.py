@@ -82,6 +82,9 @@ def build_profiles(catalogue_path: Path, profiles_path: Path) -> str:
         missing = sorted(set(members) - set(packages))
         if missing:
             raise ProfileError(f"profile {profile_id} references absent packages: {', '.join(missing)}")
+        excluded = sorted(name for name in members if packages[name]["status"] in {"unavailable", "unsupported"})
+        if excluded:
+            raise ProfileError(f"profile {profile_id} includes unavailable/unsupported packages: {', '.join(excluded)}")
         rendered.extend([
             f"## {title}", "", description, "",
             "| Package | Version | Architecture | Catalogue status |",
