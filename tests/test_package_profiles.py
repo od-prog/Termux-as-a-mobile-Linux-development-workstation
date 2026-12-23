@@ -54,7 +54,8 @@ class PackageProfileTests(unittest.TestCase):
             build_profiles(self.catalogue, self.profiles)
 
     def test_rejects_unsupported_package_in_profile(self):
-        rows = list(csv.DictReader(self.catalogue.open(encoding="utf-8")))
+        with self.catalogue.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
         rows[0]["status"] = "unsupported"
         with self.catalogue.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=["package", "version", "architecture", "status"])
