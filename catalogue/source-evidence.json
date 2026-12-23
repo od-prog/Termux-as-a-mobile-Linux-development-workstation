@@ -36,12 +36,96 @@
       "aarch64": 199,
       "all": 15
     },
-    "reconciliation_status": "not_reconciled_to_build_run_51059921234",
+    "reconciliation_status": "203_of_214_exact_sha256_matches_11_hash_mismatches",
     "known_sample_mismatch": {
       "package": "cmake",
       "version": "4.5.1",
       "build_candidate_archive_sha256": "18ec6707461eec1ae282c77fdd8d8723a47dccee00abdcdc6c73f6ce644bedee",
       "published_index_archive_sha256": "e2d2ef307667ee927c2eed704aa0d4e5f0598ca1b3a3c533b107f3c0250d6e31"
-    }
+    },
+    "reconciliation_observed_at": "2026-12-23",
+    "reconciled_package_count": 214,
+    "exact_hash_match_count": 203,
+    "missing_package_count": 0,
+    "hash_mismatch_count": 11,
+    "hash_mismatches": [
+      {
+        "package": "binutils-cross",
+        "version": "2.47",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "e15e5170bc1e94018aec5742f85008157fc9cc4c737c1b96c6caf11fd40c4cd3",
+        "published_index_sha256": "d89913101cd68e7dd3368d5dda8cddccca1085155febd4c9879972a45f0b297a"
+      },
+      {
+        "package": "blk-utils",
+        "version": "2.42.4",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "f0fa327502cea79c2e6dc8372e398f8adaf5d67c6f0244f668f87f341d394979",
+        "published_index_sha256": "893cbe5ecf7f36b585fbe073b42807d313b8a964d7f40372cff0b0611559ef8f"
+      },
+      {
+        "package": "cmake",
+        "version": "4.5.1",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "18ec6707461eec1ae282c77fdd8d8723a47dccee00abdcdc6c73f6ce644bedee",
+        "published_index_sha256": "e2d2ef307667ee927c2eed704aa0d4e5f0598ca1b3a3c533b107f3c0250d6e31"
+      },
+      {
+        "package": "cmake-curses-gui",
+        "version": "4.5.1",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "3f62ab64ece264277cf8466cd5e07dbcb58484e2e7c06ac872b658fdc32143ea",
+        "published_index_sha256": "21272fd3ca7b3ffa8045acf701b4ae8048183b8dbefce037a5b1323014f82e37"
+      },
+      {
+        "package": "findutils",
+        "version": "4.11.0",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "fbfb453ff45f50e1aeba6fdd129d8a6b522ed80f30dd4009aa0a6413148fd3cc",
+        "published_index_sha256": "a5aa5db109117af6bd4ecfa008492c7bbbe142e552384797d47824fea054b90e"
+      },
+      {
+        "package": "libcurl",
+        "version": "8.24.0",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "ea1109b18b2edfb1716ee6a6697140c1e258d0477b27d872ffe84f65ac7f0c74",
+        "published_index_sha256": "3215a0a43fdcfba8d2d1752c95fbe28967fdaf1b026121cf9b7579d6b0cf507e"
+      },
+      {
+        "package": "libmagic",
+        "version": "5.48-3",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "5ecd00d081992ba08961153b2cc822559cd050f7c0c88a479c9211389642d333",
+        "published_index_sha256": "798c82eff4a26bd4e927f11e6f726100d36e64461cd5a9b53b8b7e1687629f19"
+      },
+      {
+        "package": "sed",
+        "version": "4.10",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "336d559ab21e5835b84ec27dfde352ff4df998b6846c05d28e66d03ec9c9126d",
+        "published_index_sha256": "8cfa9405a55464fdb8fe1d775b5b7be8ee7e97e22b8fb4f0ecb2acfbc639937e"
+      },
+      {
+        "package": "subversion",
+        "version": "1.15.0-1",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "e75833965a210319fd56895adc8ea98c3493c0ab5a6f238e9bc9d36be796a94a",
+        "published_index_sha256": "cfcbce6101799885dab830a2f29b88183a325f7e9878260d6e9923ae83c2cf5f"
+      },
+      {
+        "package": "subversion-perl",
+        "version": "1.15.0-1",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "d7afdf9af5cf83c261e815425792964616b1fea1466fb4f704dd87043cc44a16",
+        "published_index_sha256": "8c45c3144cd3a5bcdae92929e0121dd15f6e11d608f113c4a70e4a1dec93e0d4"
+      },
+      {
+        "package": "util-linux",
+        "version": "2.42.4",
+        "architecture": "aarch64",
+        "build_candidate_sha256": "5b2c887ce5a055d43a9a62c1bc0d1eb33f1684482a5318d3d3c3502c6273e6ac",
+        "published_index_sha256": "61bde5b728a0546db50ab3ce9131ce31ff34010ef5531f0600c84cd6d4422546"
+      }
+    ]
   }
 }
