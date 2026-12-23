@@ -70,8 +70,17 @@ def load_classification(path: Path) -> tuple[str, dict]:
                 raise CatalogueError(f"supported override for {name} requires PASS runtime evidence")
             if not isinstance(proof.get("archive_sha256"), str) or not SHA.fullmatch(proof["archive_sha256"]):
                 raise CatalogueError(f"supported override for {name} requires exact archive_sha256")
-            if not str(proof.get("device_test_run_url", "")).startswith("https://github.com/"):
-                raise CatalogueError(f"supported override for {name} requires device_test_run_url")
+            run_url = proof.get("device_test_run_url")
+            if not isinstance(run_url, str) or not re.fullmatch(
+                r"https://github\\.com/[^/\\s]+/[^/\\s]+/actions/runs/\\d+(?:/attempts/\\d+)?",
+                run_url,
+            ):
+                raise CatalogueError(f"supported override for {name} requires a GitHub Actions device-test run URL")
+            for stage in ("install_result", "runtime_result", "lifecycle_result"):
+                if proof.get(stage) != "PASS":
+                    raise CatalogueError(
+                        f"supported override for {name} requires {stage}=PASS"
+                    )
     return data["default_status"], overrides
 
 
