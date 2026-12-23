@@ -295,6 +295,29 @@
         }
       ]
     },
-    "inrelease_signature_verification": "not_performed_in_this_workstation_catalogue_audit"
+    "inrelease_signature_verification": "not_performed_in_this_workstation_catalogue_audit",
+    "signature_verification": {
+      "result": "PASS",
+      "method": "gpgv",
+      "verifier_version": "gpgv 2.4.7",
+      "signed_metadata": [
+        "InRelease",
+        "Release.gpg"
+      ],
+      "inrelease_sha256": "78cfcb77c23554ba7369be6a46140f8ac89f9597ccae08a3fea1b5424ffb31a1",
+      "release_sha256": "480590d2327e32e96b4a575a0343318442106d82c10428cc1d4d169d01f45c71",
+      "release_gpg_sha256": "cabd557c7a15a760a553ef16ac8c7a85b9e18a3ceee30da8e792c94cbbd83811",
+      "published_keyring_sha256": "2d88ea3144b0bf95c61323691a0b87ce891e8a90a1ac8249db71b3b8750fa6d7",
+      "source_keyring_git_blob_sha": "59538c42f24c0b60b21e0eee699cacbd31a13f45",
+      "source_keyring_path": "scripts/ci/apt/custom-prefix-archive-keyring.gpg",
+      "source_keyring_commit": "c9c2034600bd0a854c21cc9080883d2790c64d2c",
+      "published_keyring_matches_source_bytes": true,
+      "signer_fingerprint": "FA3251D5B51174AC7D57F487C6BF919D85CB287B",
+      "signer_uid": "Termux Custom Prefix APT (com.termux.dev) <apt@od-prog.github.io>",
+      "signature_created_at": "2026-12-23T06:14:51Z",
+      "published_artifact_id": 17633189347,
+      "published_artifact_zip_sha256": "9c7a6878e436499ac00a584efe1b51606c2a003f99a09add20dbafe12b1869bd",
+      "trust_anchor_note": "The published keyring bytes are identical to the keyring committed at the recorded app source commit; verification is not based solely on a key shipped beside the signature."
+    }
   }
 }
