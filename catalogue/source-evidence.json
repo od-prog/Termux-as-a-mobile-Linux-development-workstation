@@ -295,7 +295,6 @@
         }
       ]
     },
-    "inrelease_signature_verification": "not_performed_in_this_workstation_catalogue_audit",
     "signature_verification": {
       "result": "PASS",
       "method": "gpgv",
