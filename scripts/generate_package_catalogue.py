@@ -72,7 +72,7 @@ def load_classification(path: Path) -> tuple[str, dict]:
                 raise CatalogueError(f"supported override for {name} requires exact archive_sha256")
             run_url = proof.get("device_test_run_url")
             if not isinstance(run_url, str) or not re.fullmatch(
-                r"https://github\\.com/[^/\\s]+/[^/\\s]+/actions/runs/\\d+(?:/attempts/\\d+)?",
+                r"https://github\.com/[^\s]+/[^\s]+/actions/runs/\d+(?:/attempts/\d+)?",
                 run_url,
             ):
                 raise CatalogueError(f"supported override for {name} requires a GitHub Actions device-test run URL")
