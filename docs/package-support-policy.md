@@ -62,6 +62,8 @@ The later device run [51279359037](https://github.com/od-prog/termux-app/actions
 
 The `gh-pages` snapshot's InRelease date is 22 Dec 2026 12:40:43 GMT and it declares an 87,049-byte Packages index with SHA-256 `ae11c18c5650631e46d601f0aaaa253f46fa60b22e232b9022cde717302a8e05`; it lists 214 packages (199 `aarch64`, 15 `all`). An initial comparison of build-candidate hashes against the published index found 203 exact matches and 11 differences. Those 11 are now explained by the APT staging pipeline's `runtime_dependency_repairs` report (PASS): it adds missing runtime dependencies to package control metadata for binutils-cross, blk-utils, cmake, cmake-curses-gui, findutils, libcurl, libmagic, sed, subversion, subversion-perl and util-linux. For every affected package, the build-candidate .deb matches the recorded `original_sha256`, the published pool .deb matches `repaired_sha256`, and the `data.tar.xz` payload is byte-identical; only control metadata changes. The added dependencies match the repaired control files and published Packages stanzas. All 214 post-repair audits pass. A byte-level check of the published `gh-pages` artifact found 214/214 pool archives matching both the Packages index and publication manifest, with zero size or hash mismatches. The catalogue therefore records `build_candidate_sha256` separately from the exact published `archive_sha256`, and reports the repaired dependency metadata. Full artifact identities and all 11 original/repaired hashes are recorded in [source-evidence.json](../catalogue/source-evidence.json). The published `InRelease` and detached `Release.gpg` signatures were independently verified with `gpgv 2.4.7`. The published keyring bytes match `scripts/ci/apt/custom-prefix-archive-keyring.gpg` at the recorded `termux-app` source commit, so verification is anchored to the source-controlled key rather than trusting a key shipped only beside the signature. Fingerprint and hashes are recorded in [source-evidence.json](../catalogue/source-evidence.json). All 214 packages remain experimental because the latest device installation run did not complete and exact-hash-linked runtime/lifecycle evidence is still absent.
 
+Curated workload groupings are published in [profiles.md](../catalogue/profiles.md) and defined in [profiles.json](../catalogue/profiles.json). They identify useful package selections for core development, native builds, Python development and version-control workflows. Profile membership is not a support promotion: each member retains the status shown in the full catalogue (currently experimental).
+
 ## 5. Ownership boundaries
 
 - **Upstream package source:** \`termux/termux-packages\` owns upstream package build definitions/source at the pinned revision.
@@ -101,9 +103,25 @@ From the workstation repository root:
 \`\`\`sh
 python3 scripts/generate_package_catalogue.py \\
   --evidence-dir /path/to/extracted-package-evidence
-python3 -m unittest discover -s tests -p 'test_package_catalogue.py'
+python3 scripts/validate_package_profiles.py
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 \`\`\`
 
 The generator is deterministic for identical evidence, source-evidence metadata and classification files. It fails closed on missing/malformed metadata, duplicate package identities, package-set mismatch, invalid hashes, provenance/audit disagreement, non-PASS audits, wrong prefix/architecture, and checksum-manifest mismatch. It does not fetch artifacts or live APT metadata; obtain and verify those separately. The source-evidence manifest records artifact ZIP digests and exact run/commit references.
+
+
+To verify a downloaded signed APT snapshot, check out the pinned app source commit and run the verifier against the snapshot files and its published keyring:
+
+```sh
+python3 scripts/verify_apt_publication.py \
+  --inrelease /path/to/apt/dists/stable/InRelease \
+  --release /path/to/apt/dists/stable/Release \
+  --signature /path/to/apt/dists/stable/Release.gpg \
+  --published-keyring /path/to/apt/custom-prefix-archive-keyring.gpg \
+  --source-keyring /path/to/termux-app/scripts/ci/apt/custom-prefix-archive-keyring.gpg \
+  --expected-keyring-sha256 2d88ea3144b0bf95c61323691a0b87ce891e8a90a1ac8249db71b3b8750fa6d7
+```
+
+The source keyring must come from the exact source commit recorded in `catalogue/source-evidence.json`; do not trust a key copied only from the same publication artifact.
 
 Do not edit [catalogue/packages.csv](../catalogue/packages.csv) or [catalogue/README.md](../catalogue/README.md) by hand. Change [classification.json](../catalogue/classification.json) only with reviewed evidence-backed decisions, then regenerate both outputs.
