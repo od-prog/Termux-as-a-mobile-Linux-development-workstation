@@ -53,7 +53,7 @@ The workstation's separate custom-prefix package inventory, curated workload pro
 
 ## Getting started
 
-The project is currently in planning. Do not treat proposed commands as a universally validated installer yet. Device model, Android version, ABI, available storage, and Termux installation source can affect compatibility.
+The project is under staged implementation. Some foundations and package evidence are available, but the complete workstation installer and all device profiles are not yet universally validated. Do not treat proposed commands as a universally validated installer. Device model, Android version, ABI, available storage, and Termux installation source can affect compatibility.
 
 Start with:
 1. Install Termux from one supported distribution source.
